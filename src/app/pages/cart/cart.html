@@ -1,0 +1,35 @@
+<h2 class="mb-3">Carrito</h2>
+
+<div *ngIf="(service.cart$ | async) as items; else empty">
+  <div class="list-group mb-3">
+    <div class="list-group-item d-flex align-items-center gap-3" *ngFor="let it of items">
+      <img [src]="it.book.cover" alt="" width="60" height="80" class="rounded">
+      <div class="me-auto">
+        <div class="fw-semibold">{{ it.book.title }}</div>
+        <small class="text-muted">{{ it.book.author }}</small>
+      </div>
+      <input type="number" class="form-control" style="width:90px"
+             [(ngModel)]="it.qty" (ngModelChange)="service.updateQty(it.book.id, it.qty)" min="0">
+      <div class="text-end" style="width:120px">{{ (it.qty*it.book.price) | currency:'EUR' }}</div>
+      <button class="btn btn-outline-danger" (click)="service.removeFromCart(it.book.id)">✕</button>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center">
+    <h4>Total: <span class="badge text-bg-success">{{ service.cartTotal$ | async | currency:'EUR' }}</span></h4>
+    <button class="btn btn-primary" [disabled]="(service.cartCount$ | async)! === 0">Finalizar compra</button>
+  </div>
+  <section class="mt-3">
+    <p>
+      Revisa cantidades y subtotales antes de finalizar. Los precios incluyen impuestos y verás los
+      gastos de envío en el último paso.
+    </p>
+    <p class="mb-0">
+      ¿Tienes un cupón? Podrás aplicarlo durante el proceso de pago.
+    </p>
+  </section>
+</div>
+
+<ng-template #empty>
+  <div class="alert alert-info">Tu carrito está vacío.</div>
+</ng-template>

@@ -1,0 +1,42 @@
+<div class="p-5 bg-light rounded-3">
+  <div class="container py-5">
+    <h1 class="display-6 fw-bold">Nexus: tu librería</h1>
+    <p class="fs-5">{{ mensajePromo }}</p>
+
+    <section class="container mt-4">
+      <h2 class="h4 mb-2">Sobre Nexus</h2>
+      <p>
+        Nexus es una librería pensada para el día a día: títulos técnicos, lectura ligera
+        y material de apoyo. Con novedades y clásicos que realmente aportan.
+      </p>
+    
+      <p class="mb-0">
+        Este mes tenemos la promoción: <strong>{{ mensajePromo }}</strong>.
+        Es un buen momento para comprar varios artículos y ahorrar en el envío.
+      </p>
+    </section>
+    <div class="row row-cols-1 row-cols-md-3 g-3 mt-1">
+      <div class="col" *ngFor="let f of features">
+        <div class="card h-100">
+          <img [src]="f.img" class="card-img-top" [alt]="f.title">
+          <div class="card-body">
+            <h5 class="card-title">{{ f.title }}</h5>
+            <p class="card-text">{{ f.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex gap-2 align-items-center mt-4">
+      
+      <input class="form-control" style="max-width:280px"
+             placeholder="Tu email" [(ngModel)]="newsletterEmail">
+      <button class="btn btn-primary" (click)="suscribir()">Suscribirme</button>
+      <a [routerLink]="'/search'" class="btn btn-outline-secondary">Explorar catálogo</a>
+    </div>
+
+    <div class="alert alert-success mt-3" *ngIf="promoActiva">
+      {{ mensajePromo }}
+    </div>
+  </div>
+</div>
+
