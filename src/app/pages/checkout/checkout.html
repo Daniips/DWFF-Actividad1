@@ -1,0 +1,202 @@
+<div class="checkout-container">
+  <h1 class="page-title">Checkout - Finalizar Pedido</h1>
+  
+  <div class="intro-section">
+    <p class="lead">
+      Estás a un paso de completar tu pedido. En nuestra cafetería y espacio de coworking, 
+      ofrecemos la flexibilidad de recibir tu pedido donde prefieras: en tu mesa de trabajo 
+      o en nuestro acogedor mostrador.
+    </p>
+    <p>
+      Nuestro espacio combina la productividad del coworking con el placer de una buena cafetería. 
+      Ya sea que estés trabajando en un proyecto importante o simplemente disfrutando de un momento 
+      de lectura, queremos que tu experiencia sea perfecta.
+    </p>
+  </div>
+
+  <div class="content-grid">
+    <div class="order-summary">
+      <h2>Resumen de tu Pedido</h2>
+      
+      <div *ngIf="(cartItems$ | async) as items">
+        <div *ngIf="items.length === 0" class="empty-cart">
+          <p>Tu carrito está vacío.</p>
+          <a routerLink="/products" class="btn btn-primary">Ir a Productos</a>
+        </div>
+        
+        <div *ngIf="items.length > 0">
+          <div class="cart-items">
+            <h3 *ngIf="getCafeItems(items).length > 0" class="group-title">Cafetería</h3>
+            <div *ngFor="let item of getCafeItems(items)" class="cart-item">
+              <img [src]="item.book.cover" [alt]="item.book.title" class="item-image">
+              <div class="item-details">
+                <h4>{{ item.book.title }}</h4>
+                <p class="item-author">{{ item.book.author | titlecase }}</p>
+                <p class="item-quantity">Cantidad: {{ item.qty }}</p>
+              </div>
+              <div class="item-price">
+                <span class="price">{{ item.book.price * item.qty | number:'1.2-2' }}€</span>
+              </div>
+            </div>
+
+            <h3 *ngIf="getBookItems(items).length > 0" class="group-title mt-3">Librería</h3>
+            <div *ngFor="let item of getBookItems(items)" class="cart-item">
+              <img [src]="item.book.cover" [alt]="item.book.title" class="item-image">
+              <div class="item-details">
+                <h4>{{ item.book.title }}</h4>
+                <p class="item-author">{{ item.book.author }}</p>
+                <p class="item-quantity">Cantidad: {{ item.qty }}</p>
+              </div>
+              <div class="item-price">
+                <span class="price">{{ item.book.price * item.qty | number:'1.2-2' }}€</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="total-section">
+            <div class="total-row">
+              <span>Subtotal:</span>
+              <span>{{ getTotal(items) | number:'1.2-2' }}€</span>
+            </div>
+            <div class="total-row">
+              <span>Servicio:</span>
+              <span>Gratis</span>
+            </div>
+            <div class="total-row total-final">
+              <span>Total:</span>
+              <span>{{ getTotal(items) | number:'1.2-2' }}€</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="location-selection">
+      <h2>Opciones de entrega</h2>
+      
+      <p class="selection-intro">
+        Elige la opción que mejor se adapte a tus necesidades. Nuestro personal estará encantado 
+        de atenderte en cualquiera de nuestras opciones.
+      </p>
+      
+      <ng-container *ngIf="(cartItems$ | async) as items">
+      <div *ngIf="getCafeItems(items).length > 0">
+        <h3 class="mt-2">Cafetería</h3>
+        <div class="location-options">
+          <div 
+            class="location-card"
+            [class.selected]="selectedCafe === 'coworking'"
+            (click)="selectCafe('coworking')">
+            <div class="location-icon">🪑</div>
+            <h3>Mesa de Coworking</h3>
+            <p>
+              Recibe tu pedido directamente en tu mesa de trabajo. Perfecto si estás inmerso 
+              en tu proyecto y no quieres interrumpir tu flujo.
+            </p>
+            <ul class="features">
+              <li>✓ Servicio en mesa</li>
+              <li>✓ Sin necesidad de desplazarte</li>
+              <li>✓ Ideal para sesiones largas</li>
+            </ul>
+          </div>
+          
+          <div 
+            class="location-card"
+            [class.selected]="selectedCafe === 'counter'"
+            (click)="selectCafe('counter')">
+            <div class="location-icon">☕</div>
+            <h3>Mostrador de la Cafetería</h3>
+            <p>
+              Recoge tu pedido en nuestro mostrador. Aprovecha para charlar con nuestro equipo, 
+              conocer otros productos o simplemente estirar las piernas.
+            </p>
+            <ul class="features">
+              <li>✓ Recogida inmediata</li>
+              <li>✓ Interacción personal</li>
+              <li>✓ Descubre nuevos productos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="getBookItems(items).length > 0" class="mt-3">
+        <h3>Librería</h3>
+        <div class="location-options">
+          <div 
+            class="location-card"
+            [class.selected]="selectedBook === 'online'"
+            (click)="selectBook('online')">
+            <div class="location-icon">📦</div>
+            <h3>Envío Online</h3>
+            <p>
+              Te enviamos tus libros a la dirección que nos indiques. Seguimiento disponible.
+            </p>
+            <ul class="features">
+              <li>✓ Cómodo y rápido</li>
+              <li>✓ Entrega a domicilio</li>
+              <li>✓ Seguimiento del pedido</li>
+            </ul>
+          </div>
+
+          <div 
+            class="location-card"
+            [class.selected]="selectedBook === 'store'"
+            (click)="selectBook('store')">
+            <div class="location-icon">🏬</div>
+            <h3>Recogida en Tienda</h3>
+            <p>
+              Compra ahora y recoge tus libros en nuestra tienda cuando prefieras.
+            </p>
+            <ul class="features">
+              <li>✓ Sin esperas de envío</li>
+              <li>✓ Horarios ampliados</li>
+              <li>✓ Atención personalizada</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="additional-info">
+        <h3>Información Adicional</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <strong>Horario de servicio:</strong>
+            <p>Lunes a Viernes: 8:00 - 20:00</p>
+            <p>Sábados: 9:00 - 14:00</p>
+          </div>
+          <div class="info-item">
+            <strong>Tiempo de preparación:</strong>
+            <p>Bebidas: 5-10 minutos</p>
+            <p>Comidas: 10-15 minutos</p>
+          </div>
+        </div>
+      </div>
+      
+      <button 
+        class="btn btn-confirm"
+        [disabled]="items.length === 0 || (getCafeItems(items).length > 0 && !selectedCafe) || (getBookItems(items).length > 0 && !selectedBook)"
+        (click)="confirmOrder()">
+        Confirmar Pedido
+      </button>
+      </ng-container>
+    </div>
+  </div>
+  
+  <div class="bottom-section">
+    <h3>¿Por qué elegirnos?</h3>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <h4>🌟 Calidad Premium</h4>
+        <p>Productos seleccionados cuidadosamente de los mejores proveedores locales y internacionales.</p>
+      </div>
+      <div class="benefit-card">
+        <h4>⚡ Servicio Rápido</h4>
+        <p>Entregamos tu pedido en tiempo récord sin sacrificar la calidad de la preparación.</p>
+      </div>
+      <div class="benefit-card">
+        <h4>💼 Espacio Profesional</h4>
+        <p>Un ambiente diseñado para la productividad con todas las comodidades que necesitas.</p>
+      </div>
+    </div>
+  </div>
+</div>

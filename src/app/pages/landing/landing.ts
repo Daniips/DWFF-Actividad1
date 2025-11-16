@@ -1,27 +1,25 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css']
 })
 export class Landing {
   promoActiva = true;
-  mensajePromo = '¡Envío gratis a partir de 30 € este mes!';
-  newsletterEmail = '';
-  features = [
-    { title:'Novedades', desc:'Últimos títulos', img:'https://picsum.photos/seed/new/600/300' },
-    { title:'Top ventas', desc:'Lo más leído', img:'https://picsum.photos/seed/top/600/300' },
-    { title:'Recomendados', desc:'Selección del equipo', img:'https://picsum.photos/seed/pick/600/300' },
+  mensajePromo = '¡Café y lectura: 10% de descuento en combos!';
+
+  bookHighlights = [
+    { title: 'Novedades', desc: 'Últimos títulos que acaban de llegar', img: 'https://picsum.photos/seed/books-new/800/400' },
+    { title: 'Recomendados', desc: 'Selección curada por el equipo', img: 'https://picsum.photos/seed/books-pick/800/400' }
   ];
 
-  suscribir() {
-    alert(`¡Gracias! Te hemos suscrito con: ${this.newsletterEmail}`);
-    this.newsletterEmail = '';
-  }
+  cafeHighlights = [
+    { title: 'Cafés de especialidad', desc: 'Origen y tueste de temporada', img: 'https://picsum.photos/seed/coffee/800/400' },
+    { title: 'Repostería artesanal', desc: 'Hecha cada mañana', img: 'https://picsum.photos/seed/pastry/800/400' }
+  ];
 }

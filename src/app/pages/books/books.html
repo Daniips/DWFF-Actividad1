@@ -1,0 +1,118 @@
+<div class="books-container">
+  <h1 class="page-title">Librería Nexus</h1>
+  
+  <div class="intro-section">
+    <p class="lead">
+      Descubre nuestra colección cuidadosamente seleccionada de libros. Desde ficción 
+      hasta títulos técnicos, tenemos lecturas para todos los gustos y necesidades 
+      profesionales.
+    </p>
+  </div>
+
+  <div class="filter-section">
+    <h2>Buscar Libros</h2>
+    <form class="filter-form">
+      <div class="form-row">
+        <div class="form-group">
+          <input 
+            class="form-control" 
+            placeholder="Título" 
+            [(ngModel)]="title" 
+            name="title">
+        </div>
+        <div class="form-group">
+          <input 
+            class="form-control" 
+            placeholder="Autor" 
+            [(ngModel)]="author" 
+            name="author">
+        </div>
+        <div class="form-group">
+          <input 
+            class="form-control" 
+            type="number" 
+            placeholder="Año" 
+            [(ngModel)]="year" 
+            name="year">
+        </div>
+        <div class="form-group">
+          <select class="form-select" [(ngModel)]="category" name="category">
+            <option value="">Todas las categorías</option>
+            <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <button type="button" class="btn btn-primary" (click)="apply()">Buscar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="results-info">
+    <p class="results-count">{{ filtered.length }} libro{{ filtered.length !== 1 ? 's' : '' }} encontrado{{ filtered.length !== 1 ? 's' : '' }}</p>
+  </div>
+
+  <div *ngIf="filtered.length === 0" class="alert alert-info">
+    No se encontraron libros que coincidan con tu búsqueda.
+  </div>
+
+  <div class="books-grid">
+    <div class="book-card" *ngFor="let b of filtered" [class.out-of-stock]="b.stock === 0">
+      <div class="book-image-container">
+        <img [src]="b.cover" [alt]="b.title" class="book-image">
+        <div class="book-badge" *ngIf="b.stock === 0">Agotado</div>
+        <div class="book-rating">⭐ {{ b.rating }}</div>
+      </div>
+      
+      <div class="book-content">
+        <h3 class="book-title">{{ b.title }}</h3>
+        <p class="book-author">{{ b.author }}</p>
+        <p class="book-meta">
+          <span class="book-year">{{ b.year }}</span> • 
+          <span class="book-category">{{ b.category }}</span>
+        </p>
+        <p class="book-description">{{ b.description }}</p>
+        
+        <div class="book-footer">
+          <div class="book-price">{{ b.price | currency:'EUR':'symbol':'1.2-2' }}</div>
+          <div class="book-actions">
+            <a class="btn btn-details" [routerLink]="['/book', b.id]">Ver detalles</a>
+            <button 
+              class="btn btn-add-cart" 
+              (click)="add(b)" 
+              [disabled]="b.stock === 0">
+              {{ b.stock === 0 ? 'Agotado' : 'Añadir' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="categories-section">
+    <h3>Nuestras Categorías</h3>
+    <div class="categories-grid">
+      <div class="category-item">
+        <strong>Fiction</strong>
+        <p>Novelas y literatura contemporánea</p>
+      </div>
+      <div class="category-item">
+        <strong>Non-fiction</strong>
+        <p>Ensayos, biografías e historia</p>
+      </div>
+      <div class="category-item">
+        <strong>Science</strong>
+        <p>Divulgación científica</p>
+      </div>
+      <div class="category-item">
+        <strong>Tech</strong>
+        <p>Programación y tecnología</p>
+      </div>
+      <div class="category-item">
+        <strong>Business</strong>
+        <p>Emprendimiento y gestión</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,145 @@
+<div class="contact-container">
+  <h1 class="page-title">Contacto</h1>
+  
+  <div class="intro-section">
+    <p class="lead">
+      ¿Tienes alguna pregunta, sugerencia o simplemente quieres saber más sobre nuestros servicios? 
+      Estamos aquí para ayudarte.
+    </p>
+
+  </div>
+
+  <div class="content-grid">
+    <div class="form-section">
+      <h2>Envíanos tu Consulta</h2>
+      
+      <div *ngIf="showSuccessMessage" class="alert alert-success">
+        <strong>¡Mensaje enviado con éxito!</strong> Hemos recibido tu solicitud y te responderemos pronto.
+      </div>
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="name">Nombre completo *</label>
+          <input 
+            type="text" 
+            id="name" 
+            formControlName="name" 
+            class="form-control"
+            [class.is-invalid]="submitted && f['name'].errors"
+            placeholder="Fernando Fernandez">
+          <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+            <div *ngIf="f['name'].errors['required']">El nombre es obligatorio</div>
+            <div *ngIf="f['name'].errors['minlength']">El nombre debe tener al menos 3 caracteres</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input 
+            type="email" 
+            id="email" 
+            formControlName="email" 
+            class="form-control"
+            [class.is-invalid]="submitted && f['email'].errors"
+            placeholder="correo@ejemplo.com">
+          <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+            <div *ngIf="f['email'].errors['required']">El email es obligatorio</div>
+            <div *ngIf="f['email'].errors['email']">El email no es válido</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Teléfono *</label>
+          <input 
+            type="tel" 
+            id="phone" 
+            formControlName="phone" 
+            class="form-control"
+            [class.is-invalid]="submitted && f['phone'].errors"
+            placeholder="612345678">
+          <div *ngIf="submitted && f['phone'].errors" class="invalid-feedback">
+            <div *ngIf="f['phone'].errors['required']">El teléfono es obligatorio</div>
+            <div *ngIf="f['phone'].errors['pattern']">El teléfono debe tener entre 9 y 15 dígitos</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Asunto *</label>
+          <select 
+            id="subject" 
+            formControlName="subject" 
+            class="form-control"
+            [class.is-invalid]="submitted && f['subject'].errors">
+            <option value="">Selecciona un asunto</option>
+            <option value="info-coworking">Información sobre coworking</option>
+            <option value="productos">Consulta sobre productos</option>
+            <option value="eventos">Organización de eventos</option>
+            <option value="reservas">Reservas de espacio</option>
+            <option value="colaboracion">Propuesta de colaboración</option>
+            <option value="otros">Otros</option>
+          </select>
+          <div *ngIf="submitted && f['subject'].errors" class="invalid-feedback">
+            <div *ngIf="f['subject'].errors['required']">Por favor, selecciona un asunto</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Mensaje *</label>
+          <textarea 
+            id="message" 
+            formControlName="message" 
+            class="form-control"
+            [class.is-invalid]="submitted && f['message'].errors"
+            rows="6"
+            placeholder="Escribe tu mensaje aquí..."></textarea>
+          <div *ngIf="submitted && f['message'].errors" class="invalid-feedback">
+            <div *ngIf="f['message'].errors['required']">El mensaje es obligatorio</div>
+            <div *ngIf="f['message'].errors['minlength']">El mensaje debe tener al menos 10 caracteres</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Método de contacto preferido *</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" formControlName="preferredContact" value="email">
+              <span>Email</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" formControlName="preferredContact" value="phone">
+              <span>Teléfono</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="acceptTerms">
+            <span>Acepto la política de privacidad y el tratamiento de mis datos *</span>
+          </label>
+          <div *ngIf="submitted && f['acceptTerms'].errors" class="invalid-feedback" style="display: block;">
+            <div *ngIf="f['acceptTerms'].errors['required']">Debes aceptar los términos para continuar</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-submit">Enviar Solicitud</button>
+      </form>
+    </div>
+
+    <div class="info-section">
+      <h2>Preguntas Frecuentes</h2>
+        <div class="faq-item">
+            <h4>¿Ofrecen planes mensuales de coworking?</h4>
+            <p>Sí, tenemos diferentes planes adaptados a tus necesidades, desde pases diarios hasta membresías anuales.</p>
+        </div>
+        <div class="faq-item">
+            <h4>¿Puedo reservar salas de reuniones?</h4>
+            <p>Por supuesto. Disponemos de varias salas de reuniones equipadas que puedes reservar por horas.</p>
+        </div>
+        <div class="faq-item">
+            <h4>¿Hay parking disponible?</h4>
+            <p>Contamos con acuerdos con parkings cercanos que ofrecen tarifas especiales para nuestros clientes.</p>
+        </div>
+    </div>
+  </div>
+</div>

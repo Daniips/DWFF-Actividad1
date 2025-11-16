@@ -1,36 +1,127 @@
-<form class="row g-3 mb-3">
-  <div class="col-md-3"><input class="form-control" placeholder="Título" [(ngModel)]="title" name="title"></div>
-  <div class="col-md-3"><input class="form-control" placeholder="Autor" [(ngModel)]="author" name="author"></div>
-  <div class="col-md-2"><input class="form-control" type="number" placeholder="Año" [(ngModel)]="year" name="year"></div>
-  <div class="col-md-2">
-    <select class="form-select" [(ngModel)]="category" name="category">
-      <option value="">Categoría</option>
-      <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
-    </select>
+<div class="search-container">
+  <h1 class="page-title">Nuestros Productos</h1>
+  
+  <div class="intro-section">
+    <p class="lead">
+      Descubre nuestra selección de cafés artesanales, repostería casera y snacks. 
+    </p>
+
   </div>
-  <div class="col-md-2 d-grid">
-    <button type="button" class="btn btn-primary" (click)="apply()">Buscar</button>
-  </div>
-</form>
 
-<p class="text-muted">Resultados: {{ filtered.length }}</p>
-<div *ngIf="filtered.length === 0" class="alert alert-warning">
-  No hay resultados con esos filtros.
-</div>
-
-
-<div class="row row-cols-1 row-cols-md-3 g-3">
-  <div class="col" *ngFor="let b of filtered">
-    <div class="card h-100" [ngClass]="{ 'opacity-50': b.stock === 0 }">
-      <img [src]="b.cover" class="card-img-top" [alt]="b.title">
-      <div class="card-body d-flex flex-column">
-        <h5 class="card-title">{{ b.title }}</h5>
-        <p class="card-text mb-1"><small class="text-muted">{{ b.author }} • {{ b.year }} • {{ b.category }}</small></p>
-        <p class="mt-auto fw-semibold">{{ b.price | currency:'EUR':'symbol':'1.2-2' }}</p>
-        <div class="d-flex gap-2">
-          <a class="btn btn-outline-secondary" [routerLink]="['/book', b.id]">Detalles</a>
-          <button class="btn btn-primary" (click)="add(b)" [disabled]="b.stock === 0">Añadir al carrito</button>
+  <div class="filter-section">
+    <h2>Buscar Productos</h2>
+    <form class="filter-form">
+      <div class="form-row">
+        <div class="form-group">
+          <input 
+            class="form-control" 
+            placeholder="Buscar por nombre o descripción..." 
+            [(ngModel)]="searchTerm" 
+            name="searchTerm"
+            (input)="apply()">
         </div>
+        <div class="form-group">
+          <select class="form-select" [(ngModel)]="selectedCategory" name="category" (change)="apply()">
+            <option *ngFor="let cat of categories" [value]="cat.value">{{ cat.label }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <button type="button" class="btn btn-primary" (click)="apply()">Buscar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="results-info">
+    <p class="results-count">{{ filtered.length }} producto{{ filtered.length !== 1 ? 's' : '' }} encontrado{{ filtered.length !== 1 ? 's' : '' }}</p>
+  </div>
+
+  <div *ngIf="filtered.length === 0" class="alert alert-info">
+    No se encontraron productos que coincidan con tu búsqueda. Intenta con otros términos.
+  </div>
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let product of filtered" [class.unavailable]="!product.available">
+      <div class="product-image-container">
+        <img [src]="product.image" [alt]="product.name" class="product-image">
+        <div class="product-badge" *ngIf="product.category === 'special'">⭐ Especial</div>
+        <div class="product-badge unavailable-badge" *ngIf="!product.available">No disponible</div>
+      </div>
+      
+      <div class="product-content">
+        <div class="product-category">{{ product.category | titlecase }}</div>
+        <h3 class="product-title">{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
+        
+        <div class="product-ingredients" *ngIf="product.ingredients && product.ingredients.length > 0">
+          <strong>Ingredientes:</strong>
+          <span class="ingredients-list">{{ product.ingredients.join(', ') }}</span>
+        </div>
+        
+        <div class="product-footer">
+          <div class="product-price">{{ product.price | currency:'EUR':'symbol':'1.2-2' }}</div>
+          <button 
+            class="btn btn-add-cart" 
+            (click)="addToCart(product)" 
+            [disabled]="!product.available">
+            {{ product.available ? 'Añadir al carrito' : 'No disponible' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-info-section">
+    <h2>¿Por qué elegir nuestros productos?</h2>
+    <div class="info-cards-grid">
+      <div class="info-card">
+        <div class="info-icon">☕</div>
+        <h3>Café de Origen</h3>
+        <p>
+          Trabajamos directamente con productores de café de comercio justo, 
+          garantizando la máxima calidad en cada taza. Nuestros granos son 
+          tostados artesanalmente cada semana.
+        </p>
+      </div>
+      
+      <div class="info-card">
+        <div class="info-icon">🥐</div>
+        <h3>Repostería Artesanal</h3>
+        <p>
+          Toda nuestra repostería se elabora diariamente en nuestro obrador 
+          con recetas tradicionales y los mejores ingredientes naturales. 
+          Sin conservantes ni aditivos artificiales.
+        </p>
+      </div>
+      
+      <div class="info-card">
+        <div class="info-icon">🥗</div>
+        <h3>Opciones Saludables</h3>
+        <p>
+          Ofrecemos alternativas vegetarianas, veganas y sin gluten. 
+          Nuestros snacks están diseñados para proporcionar energía 
+          sostenida durante tu jornada de trabajo.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="schedule-section">
+    <h3>Horarios de Servicio</h3>
+    <div class="schedule-grid">
+      <div class="schedule-item">
+        <strong>Lunes - Viernes</strong>
+        <p>8:00 - 20:00</p>
+        <small>Servicio completo de cafetería</small>
+      </div>
+      <div class="schedule-item">
+        <strong>Sábados</strong>
+        <p>9:00 - 14:00</p>
+        <small>Menú reducido</small>
+      </div>
+      <div class="schedule-item">
+        <strong>Domingos</strong>
+        <p>Cerrado</p>
+        <small>Descanso semanal</small>
       </div>
     </div>
   </div>

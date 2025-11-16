@@ -69,6 +69,10 @@ export class BookService {
     this.cartSubject.next(items);
   }
 
+  clearCart() {
+    this.cartSubject.next([]);
+  }
+
   cartCount$ = this.cart$.pipe(map(items => items.reduce((s,i)=>s+i.qty,0)));
   cartTotal$ = this.cart$.pipe(map(items => items.reduce((s,i)=>s+i.qty*i.book.price,0)));
 }
